@@ -59,6 +59,20 @@ function engagementRate(profile, reels) {
   return Math.round((((likes || 0) + (comments || 0)) / followers) * 10000) / 100;
 }
 
+// Average likes and comments over the same sample as the engagement rate: the
+// 5 newest reels when we have them, otherwise the 5 newest posts from the
+// profile. Hidden counts come back as -1 / null and are left out; when every
+// post in the sample hides the count the cell stays blank.
+function avgOfPosts(key) {
+  return (profile, reels) => {
+    const sample = engagementSample(profile, reels);
+    const a = avg(sample.map((p) => num(p[key])).filter((x) => x != null));
+    return a == null ? '' : Math.round(a);
+  };
+}
+const avgLikes = avgOfPosts('likesCount');
+const avgComments = avgOfPosts('commentsCount');
+
 // ── Language ────────────────────────────────────────────────────────────────
 // Instagram does not report a language, so we read it from the bio + recent
 // captions: Indian scripts by Unicode block, and Roman-script text split into
@@ -183,4 +197,4 @@ function niche(profile, reels) {
   return ranked.length && ranked[0][1] >= 2 ? ranked[0][0] : 'Other';
 }
 
-module.exports = { LAST_N, newestReels, avgViews, engagementRate, language, langOfText, niche };
+module.exports = { LAST_N, newestReels, avgViews, avgLikes, avgComments, engagementRate, language, langOfText, niche };

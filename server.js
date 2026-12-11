@@ -224,6 +224,8 @@ const PROFILE_FIELD_CATALOG = [
 
   // ── Creator stats (computed) ─────────────────────────────────────────
   { key: 'avgViews',       label: 'Avg views (last 5 reels)', group: 'Creator stats', bucket: 'recommended', type: 'number', default: false, derive: 'avgViews', needsReels: true }, // extra reel-scraper run
+  { key: 'avgLikes',       label: 'Avg likes (last 5 posts)',  group: 'Creator stats', bucket: 'recommended', type: 'number', default: false, derive: 'avgLikes' }, // same 5 posts as the engagement rate
+  { key: 'avgComments',    label: 'Avg comments (last 5 posts)', group: 'Creator stats', bucket: 'recommended', type: 'number', default: false, derive: 'avgComments' },
   { key: 'engagementRate', label: 'Engagement rate (%)',      group: 'Creator stats', bucket: 'recommended', type: 'decimal', default: false, derive: 'engagementRate' }, // (avg likes + avg comments) / followers x 100, 5 newest reels
   { key: 'language',       label: 'Language',                 group: 'Creator stats', bucket: 'recommended', type: 'text',   default: false, derive: 'language' }, // from bio + captions, approximate
   { key: 'niche',          label: 'Content niche',            group: 'Creator stats', bucket: 'recommended', type: 'text',   default: false, derive: 'niche' }, // from bio + captions + hashtags, approximate
